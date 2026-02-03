@@ -1,5 +1,6 @@
 import './globals.css';
 import type { ReactNode } from 'react';
+import { WalletProvider } from '../components/WalletProvider';
 
 export const metadata = {
   title: 'Blueclaw Dashboard',
@@ -10,9 +11,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="dark">
       <body>
-        <div className="min-h-screen">
-          {children}
-        </div>
+        <WalletProvider>
+          <div className="min-h-screen">{children}</div>
+        </WalletProvider>
       </body>
     </html>
   );
