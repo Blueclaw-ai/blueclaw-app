@@ -32,3 +32,8 @@ body {
   padding: 1rem;
   border-radius: 8px;
 }
+
+/* Muted text utility */
+.text-muted {
+  color: var(--muted);
+}

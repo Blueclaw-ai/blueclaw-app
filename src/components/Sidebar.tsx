@@ -1,7 +1,19 @@
+'use client';
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function Sidebar() {
+  const pathname = usePathname() ?? '';
+  const nav = [
+    { href: '/dashboard', label: 'Dashboard' },
+    { href: '/agents', label: 'Agents' },
+    { href: '/skills', label: 'Skills' },
+    { href: '/channels', label: 'Channels' },
+    { href: '/terminal', label: 'Terminal' },
+    { href: '/settings', label: 'Settings' }
+  ];
+
   return (
     <aside className="w-64 border-r border-white/6 min-h-screen p-6 flex flex-col">
       <div className="mb-8">
@@ -10,12 +22,18 @@ export default function Sidebar() {
       </div>
 
       <nav className="flex flex-col gap-2 text-sm">
-        <Link href="/dashboard" className="py-2 px-3 rounded bg-white/2">Dashboard</Link>
-        <Link href="/agents" className="py-2 px-3 rounded hover:bg-white/2">Agents</Link>
-        <Link href="/skills" className="py-2 px-3 rounded hover:bg-white/2">Skills</Link>
-        <Link href="/channels" className="py-2 px-3 rounded hover:bg-white/2">Channels</Link>
-        <Link href="/terminal" className="py-2 px-3 rounded hover:bg-white/2">Terminal</Link>
-        <Link href="/settings" className="py-2 px-3 rounded hover:bg-white/2">Settings</Link>
+        {nav.map((n) => {
+          const active = pathname === n.href || pathname.startsWith(n.href + '/');
+          return (
+            <Link
+              key={n.href}
+              href={n.href}
+              className={`py-2 px-3 rounded ${active ? 'bg-white/3 font-medium' : 'hover:bg-white/2'}`}
+            >
+              {n.label}
+            </Link>
+          );
+        })}
       </nav>
 
       <div className="mt-auto text-xs text-muted pt-6">Base network • Privy auth (configured)</div>

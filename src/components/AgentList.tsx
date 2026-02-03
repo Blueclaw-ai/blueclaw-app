@@ -1,6 +1,8 @@
 'use client';
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import AgentCard from './AgentCard';
+import Skeleton from './Skeleton';
 
 type Agent = {
   id: string;
@@ -26,7 +28,27 @@ export default function AgentList() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="card">Loading agents...</div>;
+  if (loading)
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="card">
+          <Skeleton className="h-6 w-1/2 mb-3" />
+          <Skeleton className="h-4 w-full mb-2" />
+          <Skeleton className="h-4 w-full" />
+        </div>
+        <div className="card">
+          <Skeleton className="h-6 w-1/2 mb-3" />
+          <Skeleton className="h-4 w-full mb-2" />
+          <Skeleton className="h-4 w-full" />
+        </div>
+        <div className="card">
+          <Skeleton className="h-6 w-1/2 mb-3" />
+          <Skeleton className="h-4 w-full mb-2" />
+          <Skeleton className="h-4 w-full" />
+        </div>
+      </div>
+    );
+
   if (error)
     return (
       <div className="card">
@@ -39,7 +61,10 @@ export default function AgentList() {
     return (
       <div className="card">
         <div className="text-muted">No agents found.</div>
-        <div className="mt-2 text-sm">Create agents via backend or consult the docs.</div>
+        <div className="mt-2 text-sm">Create an agent to get started.</div>
+        <div className="mt-3">
+          <Link href="/agents" className="px-3 py-1 rounded bg-primary-500 text-black text-sm">New Agent</Link>
+        </div>
       </div>
     );
 

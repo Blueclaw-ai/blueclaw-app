@@ -23,11 +23,27 @@ What to expect
 
 - UI pages are in `src/app`.
 - `src/components` contains a minimal, developer-focused dashboard: sidebar, topbar, agents list and agent controls.
-- Backend endpoints should be implemented externally. The app calls:
+- This frontend is intentionally UI-only; backend endpoints are expected to be provided by your Dockyard/Blueclaw services. The app will call the following endpoints (placeholders in repo return 501):
   - `GET /api/agents` to list agents
   - `POST /api/agents` to create agents
   - `POST /api/agents/:id/actions` to perform `start|stop|restart`
   - `GET /api/auth/status` to inspect auth state
+
+Environment variables
+
+- `NEXT_PUBLIC_DOCKYARD_URL` (optional): Base URL of your Dockyard backend. Used by `src/lib/api.ts` helpers (health, runAgent, fetchLogs).
+- Privy Wallet: Wallet authentication is performed client-side using Privy (assumed configured in the browser). No server-side auth is implemented in this repo.
+
+Run & development
+
+- Install dependencies: `npm install`
+- Run dev server: `npm run dev`
+
+Notes
+
+- All API routes included in `src/app/api` are placeholders returning HTTP 501 to avoid inventing backend logic. Wire real endpoints before using in production.
+- Dark theme is enabled by default.
+- ESLint and TypeScript strict mode are configured for developer workflows.
 
 Notes
 
